@@ -1,0 +1,8 @@
+rouge_chinese
+bert-score
+jieba
+openai
+pandas
+numpy
+dashscope
+rouge

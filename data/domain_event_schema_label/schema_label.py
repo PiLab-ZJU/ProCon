@@ -1,0 +1,180 @@
+medical_event_schema= [
+  "chief_complaint",         # 主诉
+  "present_illness",         # 现病史
+  "medical_history",         # 既往史
+  "family_history",          # 家族史
+  "allergy_history",         # 过敏史
+  "medication",              # 用药/药物史
+  "physical_exam",           # 体格检查
+  "vital_sign",              # 生命体征
+  "auxiliary_exam",          # 辅助检查（检验、影像等）
+  "test_result",             # 检查结果
+  "diagnosis",               # 诊断
+  "assessment",              # 评估
+  "treatment",               # 治疗措施
+  "procedure",               # 操作/手术
+  "progress_note",           # 病程记录
+  "follow_up",               # 随访记录
+  "discharge_summary",        # 出院小结
+    "smoking_history",
+    "sexual_history",
+    "other"
+]
+
+
+legal_event_schema_cn =[
+    "危害结果",
+    '明知', '投案', '供述', '谅解', '赔偿', '退赃', '销赃', '分赃', '搜查/扣押', '举报', '拘捕', '报警/报案', '鉴定',# 司法相关
+    '言语冲突', '肢体冲突' # 冲突
+    '买卖',  '租/借',  '签订合同/订立协议', '归还/偿还', '获利', '雇佣', '放贷', '集资', '支付/给付', '制造', '遗弃', '运输/运送', '邮寄',# 民商活动
+    '组织/安排', '散布', '通知/提醒', '介绍/引荐', '邀请/招揽', '纠集', # 组织安排
+    '阻止/妨碍', '挑衅/挑拨', '帮助/救助', '提供', '放纵', '跟踪', # 介入
+    '同意/接受', '拒绝/抗拒', '放弃/停止', '要求/请求', '建议', '约定', # 表示意思
+    '饮酒',
+    '交通事故', '火灾事故', '爆炸事故',# 事故
+    '暴力', '杀害', '伤害人身', '言语辱骂', '敲诈勒索', '威胁/强迫', '持械/持枪', '拘束/拘禁', '绑架', '欺骗', '拐骗', '冒充', '伪造', '变造', '盗窃财物', '抢夺财物', '抢劫财物', '挪用财物', '侵占财物', '毁坏财物', '猥亵', '强奸', '卖淫', '嫖娼', '吸毒', '贩卖毒品', '赌博', '开设赌场', '指使/教唆', '共谋', '违章驾驶', '泄露信息', '私藏/藏匿', '入室/入户', '贿赂', '逃匿', '放火', '走私', '投毒', '自杀',# 禁止性行为
+'目的/动机',
+'年龄信息',
+'时间/日期',
+'司法程序状态',
+'证据',
+'报复',
+'经济/财产状况',
+'婚姻状况',
+'家庭状况',
+'健康状况',
+'态度立场',
+'职业背景',
+'关系状态',
+'是否知情',
+'犯罪记录/前科',
+'地理位置',"其他"
+]
+
+legal_event_schema_us = ['sentence imposed',
+ 'statutory maximum',
+ 'sufficient evidence',
+ 'motion for new trial',
+ 'fair trial',
+ 'jury instruction',
+ 'insufficient evidence',
+ 'newly discovered evidence',
+ 'motive',
+ 'circumstantial evidence',
+ 'hearsay evidence',
+ 'witness testimony',
+ 'due process',
+ 'voluntary plea',
+ 'lawful arrest',
+ 'guilty plea',
+ 'probable cause',
+ 'intoxication',
+ 'evidence presented',
+ 'conviction',
+ 'consent',
+ 'no prejudice',
+ 'prejudice',
+ 'ineffective assistance',
+ 'waiver of rights',
+ 'victim testimony',
+ 'intent to commit crime',
+ 'sentence enhancement',
+ 'detention',
+ 'intent to deprive',
+ 'motion to suppress',
+ 'evidence obtained',
+ 'traffic stop',
+ 'prior criminal record',
+ 'intent',
+ 'evidence admission',
+ 'arrest without warrant',
+ 'criminal history',
+ 'defendant statement',
+ 'motion to dismiss',
+ 'search warrant',
+ 'testimony',
+ 'witness credibility',
+ 'firearm possession',
+ 'indictment',
+ 'prior conviction',
+ 'new evidence',
+ 'hearsay testimony',
+ 'eyewitness testimony',
+ 'aiding and abetting',
+ 'physical evidence',
+ 'self-defense claim',
+ 'use of force',
+ 'reasonable belief',
+ 'vehicle search',
+ 'no warrant',
+ 'confession',
+ 'no objection',
+ 'denial of motion',
+ 'jury determination',
+ 'unreasonable search',
+ 'motion for mistrial',
+ 'valid warrant',
+ 'verdict support',
+ 'lack of probable cause',
+ 'jury decision',
+ 'expert testimony',
+ 'verdict',
+ 'warrantless entry',
+ 'failure to object',
+ 'prejudicial effect',
+ 'ineffective counsel',
+ 'jury charge',
+ 'sentence',
+ 'warrant issued',
+ 'warrantless search',
+ 'reasonable doubt',
+ 'possession',
+ 'evidence',
+ 'arrest',
+ 'intent to kill',
+ 'robbery',
+ 'lack of evidence',
+ 'guilty verdict',
+ 'conspiracy',
+ 'prosecutorial misconduct',
+ 'motion to withdraw',
+ 'plea agreement',
+ 'search and seizure',
+ 'evidence admitted',
+ 'illegal search',
+ 'effective assistance',
+ 'unfair prejudice',
+ 'probative value',
+ 'exculpatory evidence',
+ 'evidence of guilt',
+ 'accomplice testimony',
+ 'deadly weapon',
+ 'cross-examination',
+ 'evidence suppression',
+ 'seriousness of offense',
+ 'defendant presence',
+ 'jury verdict',
+ 'harmless error',
+ 'excessive sentence',
+ 'consecutive sentences',
+ 'defendant testimony',
+ 'ineffective counsel claim',
+ 'premeditation',
+ 'due process rights',
+ 'aggravating factors',
+ 'miscarriage of justice',
+ 'prejudice to defendant',
+ 'no consent',
+ 'lack of consent',
+ 'overwhelming evidence',
+ 'voluntary consent',
+ 'false statements',
+ 'excluded evidence',
+ 'trial evidence',
+ 'shooting',
+ 'counsel performance',
+ 'voluntary waiver',
+ 'jurisdiction',
+ 'motion for relief',
+ 'criminal activity',
+'other']
