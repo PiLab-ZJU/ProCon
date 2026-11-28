@@ -41,13 +41,17 @@ def question_index_for_fact(elicit_dict, fact):
             idx_list.append(int(qid))
     return idx_list
 
-def find_invalid_questions(pred_dialogue):
+def find_invalid_questions(pred_dialogue, elicit_dict):
+    """Rejected actions per Eq. (9): Elicits(a, s) returns the empty set.
+    elicit_dict maps question index -> elicited key fact ids (from the Elicits function)."""
+    elicit_dict = {int(k): v for k, v in elicit_dict.items()}
     bad_questions, bad_indices = [], []
-    for idx, (role, text) in enumerate(pred_dialogue):
-        if role == "User" and (("I don't know" in text) or (len(text.strip()) <= 16)):
-            if idx - 1 >= 0 and pred_dialogue[idx-1][0] == "Doctor":
-                bad_questions.append(pred_dialogue[idx-1][1])
-                bad_indices.append(idx-1)
+    num_questions = (len(pred_dialogue) - 2) // 2
+    for qidx in range(num_questions):
+        if not elicit_dict.get(qidx):
+            idx = 2 * qidx + 1
+            bad_questions.append(pred_dialogue[idx][1])
+            bad_indices.append(idx)
     return bad_questions, bad_indices
 
 def dpo_pair(state_hist, ans_win, ans_lose, prompt):
@@ -83,10 +87,16 @@ def get_good_bad_pairs(one_row_expert, one_row_explore, prompt):
             good_question = pred_dialogue_expert[2*qidx+1][1]  
             state_history = pred_dialogue_expert[:2*qidx+1]
             # explore bad
-            exp_bad_questions, _ = find_invalid_questions(pred_dialogue_explore)
+            exp_bad_questions, exp_bad_indices = find_invalid_questions(pred_dialogue_explore, elicit_explore)
+            # (s_w, a_w, a_l): preferred action's original state
             for badq in exp_bad_questions:
                 data_pairs.append(
                     dpo_pair(state_history, good_question, badq, prompt)
+                )
+            # (s_l, a_w, a_l): rejected action's original state
+            for bad_idx in exp_bad_indices:
+                data_pairs.append(
+                    dpo_pair(pred_dialogue_explore[:bad_idx], good_question, pred_dialogue_explore[bad_idx][1], prompt)
                 )
     # 2. explore unique positive actions
     for fact in explore_only_facts:
@@ -94,10 +104,16 @@ def get_good_bad_pairs(one_row_expert, one_row_explore, prompt):
         for qidx in qidxs:
             good_question = pred_dialogue_explore[2*qidx+1][1]
             state_history = pred_dialogue_explore[:2*qidx+1]
-            exp_bad_questions, _ = find_invalid_questions(pred_dialogue_expert)
+            exp_bad_questions, exp_bad_indices = find_invalid_questions(pred_dialogue_expert, elicit_expert)
+            # (s_w, a_w, a_l): preferred action's original state
             for badq in exp_bad_questions:
                 data_pairs.append(
                     dpo_pair(state_history, good_question, badq, prompt)
+                )
+            # (s_l, a_w, a_l): rejected action's original state
+            for bad_idx in exp_bad_indices:
+                data_pairs.append(
+                    dpo_pair(pred_dialogue_expert[:bad_idx], good_question, pred_dialogue_expert[bad_idx][1], prompt)
                 )
     return data_pairs
 
