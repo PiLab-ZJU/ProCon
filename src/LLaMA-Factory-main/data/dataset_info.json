@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "file_name": "identity.json"
+  },
+  "LeCoDe_trainset_expert_strategy1_subtask12_epoch1_dpo2": {
+    "file_name": "LeCoDe_trainset_expert_strategy1_subtask12_epoch1_dpo2.json",
+    "ranking": true,
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },    
+  "LeCoDe_trainset_expert_strategy1_subtask12_epoch1_dpo1": {
+    "file_name": "LeCoDe_trainset_expert_strategy1_subtask12_epoch1_dpo1.json",
+    "ranking": true,
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },
+  "subtask2": {
+    "file_name": "subtask2.json"
+  },
+  "subtask1": {
+    "file_name": "subtask1.json"
+  },
+  "mediqMeCoDe_trainset_schema": {
+    "file_name": "mediqMeCoDe_trainset_schema.json"
+  },
+  "mediqMeCoDe_trainset_expert_oneq_strategy1": {
+    "file_name": "mediqMeCoDe_trainset_expert_oneq_strategy1.json"
+  },
+  "MeCoDe_trainset_expert_strategy1": {
+    "file_name": "MeCoDe_trainset_expert_strategy1.json"
+  },
+  "mediqMeCoDe_trainset_expert_strategy1": {
+    "file_name": "mediqMeCoDe_trainset_expert_strategy1.json"
+  },
+  "kto_data": {
+    "file_name": "kto_data.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "kto_tag": "label"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  },
+  "kto_en_demo": {
+    "file_name": "kto_en_demo.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "kto_tag": "label"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  }
+}
